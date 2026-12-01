@@ -1,0 +1,21 @@
+services:
+  airflow:
+    image: retail-airflow
+    command: standalone
+    ports:
+      - "8080:8080"
+    mem_limit: 2500m
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "true"
+      GOOGLE_APPLICATION_CREDENTIALS: /opt/airflow/gcp/adc.json
+      PYTHONPATH: /opt/airflow
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./src:/opt/airflow/src
+      - ./data:/opt/airflow/data
+      - ./logs:/opt/airflow/logs
+      - type: bind
+        source: ${APPDATA}/gcloud/application_default_credentials.json
+        target: /opt/airflow/gcp/adc.json
+        read_only: true
