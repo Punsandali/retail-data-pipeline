@@ -15,6 +15,7 @@ services:
       - ./src:/opt/airflow/src
       - ./data:/opt/airflow/data
       - ./logs:/opt/airflow/logs
+      - ./sql:/opt/airflow/sql
       - type: bind
         source: ${APPDATA}/gcloud/application_default_credentials.json
         target: /opt/airflow/gcp/adc.json

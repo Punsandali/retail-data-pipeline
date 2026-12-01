@@ -9,7 +9,7 @@ FACT_TABLE = f"{PROJECT_ID}.retail_mart.fact_sales"
 
 # Works both locally and inside the Airflow container
 BASE_DIR = Path(__file__).resolve().parent.parent
-ACCEPTED = BASE_DIR / "data" / "processed" / "accepted.parquet"
+ACCEPTED = BASE_DIR / "data" / "processed" / "accepted.feather"
 
 COLS = """invoice_no, stock_code, description, quantity, invoice_ts, unit_price,
   customer_id, country, is_cancelled, line_amount, missing_description,
@@ -29,7 +29,7 @@ SELECT {COLS} FROM (
 
 def load_batch(start: str, end: str) -> dict:
     """Load accepted rows with start <= invoice_ts < end. Safe to rerun."""
-    df = pd.read_parquet(ACCEPTED)
+    df = pd.read_feather(ACCEPTED)
     batch = df[(df["invoice_ts"] >= start) & (df["invoice_ts"] < end)].copy()
 
     if batch.empty:

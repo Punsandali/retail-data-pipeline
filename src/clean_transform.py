@@ -60,8 +60,9 @@ def main():
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     QUAR_DIR.mkdir(parents=True, exist_ok=True)
-    accepted.to_parquet(OUT_DIR / "accepted.parquet", index=False)
+    accepted.to_parquet(OUT_DIR / "accepted.parquet", index=False )
     quarantine.to_parquet(QUAR_DIR / "quarantine.parquet", index=False)
+    accepted.reset_index(drop=True).to_feather(OUT_DIR / "accepted.feather")
 
     # Reconciliation: every source row must be accounted for
     total = len(accepted) + len(quarantine) + len(duplicates)
