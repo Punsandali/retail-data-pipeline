@@ -1,0 +1,18 @@
+Dataset: Online Retail II
+Creator: Daqing Chen
+Source: UCI Machine Learning Repository
+URL: https://archive.ics.uci.edu/dataset/502/online+retail+ii
+DOI: https://doi.org/10.24432/C5CG6D
+Donated: 20 September 2019
+
+Citation (APA):
+Chen, D. (2012). Online Retail II [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5CG6D.
+
+License:
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/legalcode
+Sharing and adaptation are allowed for any purpose, provided appropriate credit is given.
+
+Changes made in this project: records were cleaned, deduplicated and
+aggregated; invalid rows were quarantined; customer identifiers are not
+published. This project is not endorsed by the dataset creator.
